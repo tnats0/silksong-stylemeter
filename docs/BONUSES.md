@@ -1,6 +1,6 @@
 # Stylemeter bonuses
 
-Stylemeter has 254 named bonuses in 14 sections. They are listed here in the same order as in the settings panel.
+Stylemeter has 256 named bonuses in 14 sections. They are listed here in the same order as in the settings panel.
 
 - The points are the base, before the multipliers for thread tension, height, bosses and the points multiplier from
   the menu. How they combine is in [MECHANICS.md](MECHANICS.md).
@@ -16,8 +16,8 @@ Stylemeter has 254 named bonuses in 14 sections. They are listed here in the sam
 
 | Section | Bonuses |
 |---|---|
-| [1. Needle](#1-needle) | 21 |
-| [2. Air and movement](#2-air-and-movement) | 21 |
+| [1. Needle](#1-needle) | 22 |
+| [2. Air and movement](#2-air-and-movement) | 22 |
 | [3. Clashes and parries](#3-clashes-and-parries) | 7 |
 | [4. Silk skills](#4-silk-skills) | 13 |
 | [5. Crests](#5-crests) | 27 |
@@ -30,7 +30,7 @@ Stylemeter has 254 named bonuses in 14 sections. They are listed here in the sam
 | [12. Bosses](#12-bosses) | 57 |
 | [13. Multikills and combos](#13-multikills-and-combos) | 17 |
 | [14. Streaks and fight results](#14-streaks-and-fight-results) | 7 |
-| **Total** | **254** |
+| **Total** | **256** |
 
 ## 1. Needle
 
@@ -55,6 +55,7 @@ applies stacks on top of it.
 | GREAT SLASH | 80 | Kill with a charged slash (Needle Strike) on the ground |
 | SUSPENDED | 80 | Kill with a charged slash released in the air |
 | TAUNT | 20 | Taunt during a combo, at most once every 5 s |
+| POSHANKA! | 20 | Taunt during a combo with the Throwing Ring equipped, at most once every 5 s |
 | INSULT TO INJURY | 80 | Kill with a hit boosted by a taunt |
 | BIG KILL | 100 | Kill a big enemy with 100 or more health, not a boss |
 | BACKSTITCH | 60 | Kill an enemy with a slash into its back |
@@ -85,6 +86,7 @@ applies stacks on top of it.
 | REELED IN | 60 | Kill with Clawline as it pulls Hornet in |
 | GET OVER HERE! | 100 | Kill an enemy within 1 s after Clawline pulled Hornet to it |
 | GRAZE | 25 | A near miss: an enemy attack passes right by Hornet in a jump or a dash and no hit follows within 0.6 s. During a combo, at most once every 1.5 s |
+| CLOSE CALL | 60 | Kill within 1 s after a GRAZE |
 | RUN, FORREST, RUN! | 60 | Every 10 s of running one way on the ground during a combo. Turning, jumping or stopping starts over |
 
 ## 3. Clashes and parries

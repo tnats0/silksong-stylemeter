@@ -108,11 +108,27 @@ namespace Stylemeter.Core
 
         public void OnTaunt(float now)
         {
+            onRingTaunt(now, false);
+        }
+
+        public void onRingTaunt(float now, bool ringEquipped)
+        {
             Now = now;
-            if (!Meter.InCombo || now - lastTauntBonus < Tuning.TauntCooldown)
+            if (Meter.InCombo && now - lastTauntBonus > Tuning.TauntCooldown && ringEquipped)
+            {
+                lastTauntBonus = now;
+                Give(Bonuses.RingTaunt, Begin(null, false));
+            }
+            
+            else if (Meter.InCombo && now - lastTauntBonus > Tuning.TauntCooldown)
+            {
+                lastTauntBonus = now;
+                Give(Bonuses.Taunt, Begin(null, false));
+            }
+
+            else
                 return;
-            lastTauntBonus = now;
-            Give(Bonuses.Taunt, Begin(null, false));
+            
         }
 
         public void OnBindStarted(float now)

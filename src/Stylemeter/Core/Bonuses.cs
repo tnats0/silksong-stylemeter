@@ -106,6 +106,7 @@ namespace Stylemeter.Core
         public static readonly BonusDef GreatSlash = new BonusDef("GREAT SLASH", 80, Scaling.Action, Needle);
         public static readonly BonusDef Suspended = new BonusDef("SUSPENDED", 80, Scaling.Action, Needle);
         public static readonly BonusDef Taunt = new BonusDef("TAUNT", 20, Scaling.Move, Needle);
+        public static readonly BonusDef RingTaunt = new BonusDef("POSHANKA!",20,Scaling.Move,Needle);
         public static readonly BonusDef InsultToInjury = new BonusDef("INSULT TO INJURY", 80, Scaling.Action, Needle);
         public static readonly BonusDef BigKill = new BonusDef("BIG KILL", 100, Scaling.Action, Needle);
         public static readonly BonusDef Backstitch = new BonusDef("BACKSTITCH", 60, Scaling.Action, Needle);

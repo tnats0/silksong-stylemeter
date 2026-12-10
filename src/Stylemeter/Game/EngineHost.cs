@@ -383,7 +383,11 @@ namespace Stylemeter.Game
 
         public static void DoubleJump() => On(() => Engine.OnDoubleJump(Time.time));
 
-        public static void Taunted() => On(() => Engine.OnTaunt(Time.time));
+        public static void Taunted() => On(() =>
+        {
+            var poshanka = ToolItemManager.GetToolByName(Tools.ThrowingRing);
+            Engine.onRingTaunt(Time.time, poshanka && poshanka.IsEquipped);
+        });
 
         // The taunt bonus is spent while the next needle hit is built, in the same frame as that hit.
         public static void TauntSpent() => tauntFrame = Time.frameCount;

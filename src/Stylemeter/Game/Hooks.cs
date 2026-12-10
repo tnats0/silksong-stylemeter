@@ -191,12 +191,20 @@ namespace Stylemeter.Game
         private static void AfterSilkTaunted() => HookGuard.Run("taunt", EngineHost.Taunted);
 
         [HarmonyPostfix]
+        [HarmonyPatch(typeof(HeroController),nameof(HeroController.RingTaunted))]
+
+        private static void AfterRingTaunted() => HookGuard.Run("ringtaunt",EngineHost.Taunted);
+
+        [HarmonyPostfix]
         [HarmonyPatch(typeof(HeroController), nameof(HeroController.SilkTauntEffectConsume))]
         private static void AfterTauntConsume(bool __result)
         {
             if (__result)
                 HookGuard.Run("taunt", EngineHost.TauntSpent);
         }
+
+
+        
 
         [HarmonyPostfix]
         [HarmonyPatch(typeof(HeroController), nameof(HeroController.BindCompleted))]
