@@ -106,6 +106,7 @@ namespace Stylemeter.Core
         public static readonly BonusDef GreatSlash = new BonusDef("GREAT SLASH", 80, Scaling.Action, Needle);
         public static readonly BonusDef Suspended = new BonusDef("SUSPENDED", 80, Scaling.Action, Needle);
         public static readonly BonusDef Taunt = new BonusDef("TAUNT", 20, Scaling.Move, Needle);
+        public static readonly BonusDef RingTaunt = new BonusDef("POSHANKA!",20,Scaling.Move,Needle);
         public static readonly BonusDef InsultToInjury = new BonusDef("INSULT TO INJURY", 80, Scaling.Action, Needle);
         public static readonly BonusDef BigKill = new BonusDef("BIG KILL", 100, Scaling.Action, Needle);
         public static readonly BonusDef Backstitch = new BonusDef("BACKSTITCH", 60, Scaling.Action, Needle);
@@ -113,6 +114,8 @@ namespace Stylemeter.Core
         public static readonly BonusDef GloryKill = new BonusDef("GLORY KILL", 120, Scaling.Action, Needle);
 
         // 2. Air and movement.
+
+        public static readonly BonusDef BackFlip = new BonusDef("BACKFLIP", 30, Scaling.Move, Air);
         public static readonly BonusDef Pogo = new BonusDef("pogo", 20, Scaling.Action, Air, silent: true);
         public static readonly BonusDef PogoChain = new BonusDef("POGO", 15, Scaling.Move, Air);
         public static readonly BonusDef OneUp = new BonusDef("1-UP", 200, Scaling.Move, Air);
@@ -137,6 +140,7 @@ namespace Stylemeter.Core
         public static readonly BonusDef GetOverHere = new BonusDef("GET OVER HERE!", 100, Scaling.Action, Air);
         // A near miss: an enemy attack passed right by Hornet in a jump or a dash.
         public static readonly BonusDef Graze = new BonusDef("GRAZE", 25, Scaling.Move, Air);
+        public static readonly BonusDef CloseCall = new BonusDef("CLOSE CALL", 60, Scaling.Action, Air);
 
         // 3. Clash and parry.
         public static readonly BonusDef Clash = new BonusDef("CLASH", 50, Scaling.Move, Clashes);
@@ -170,6 +174,10 @@ namespace Stylemeter.Core
         public static readonly BonusDef Harvest = new BonusDef("HARVEST", 100, Scaling.Action, Crest);
         public static readonly BonusDef DontFearTheReaper =
             new BonusDef("DON'T FEAR THE REAPER", 120, Scaling.Action, Crest);
+
+
+        public static readonly BonusDef piratePogo = new BonusDef("HAR HAR HAR!", 100,Scaling.Action,Crest);
+
         public static readonly BonusDef WanderersLuck = new BonusDef("WANDERER'S LUCK", 50, Scaling.Action, Crest);
         public static readonly BonusDef LuckyStrike = new BonusDef("LUCKY STRIKE", 120, Scaling.Action, Crest);
         public static readonly BonusDef OldHabits = new BonusDef("OLD HABITS", 80, Scaling.Move, Crest);

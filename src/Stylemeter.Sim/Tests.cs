@@ -26,6 +26,7 @@ namespace Stylemeter.Sim
             Grazes();
             HeroDamage();
             Taunts();
+            PoshankaTaunt();
             Healing();
             Streaks();
             PeakFalls();
@@ -321,6 +322,10 @@ namespace Stylemeter.Sim
             e.OnHeroDamaged(7.03f, soft: false);
             e.Tick(8f, 1f, false);
             Check(e.Meter.InCombo && !Has(awards, "GRAZE"), "a near miss with a hit right after it is no GRAZE");
+            e.OnGraze(1.5f, Enemy(90));
+            e.Tick(1.7f, 0.4f, false);
+            e.OnHit(Hit(1.8f, Enemy(91), AttackKind.NeedleSide, 20, -5, killed: true));
+            Check(Has(awards, "CLOSE CALL"), "a kill within 1s of a graze is CLOSE CALL");
         }
 
         private static void Taunts()
@@ -336,6 +341,29 @@ namespace Stylemeter.Sim
             Check(awards.Count(a => a.Name == "TAUNT") == 2, "TAUNT at most once per 5 s");
             e.OnHit(Hit(7f, Enemy(60), AttackKind.NeedleSide, 10, -16, killed: true, taunted: true));
             Check(Has(awards, "INSULT TO INJURY"), "a taunt-boosted kill is INSULT TO INJURY");
+        }
+
+        private static void PoshankaTaunt()
+        {
+            var e = NewEngine(out var awards);
+            e.Observe(0f, Ground());
+            e.onRingTaunt(0f, ringEquipped: true);
+            Check(Near(awards.FirstOrDefault(a => a.Name == "POSHANKA!").Total, 25f),
+                "Poshanka taunting awards points outside a combo");
+            e.onRingTaunt(1f, ringEquipped: true);
+            Check(awards.Count(a => a.Name == "POSHANKA!") == 2,
+                "each taunt with the Poshanka tool awards its bonus");
+
+            var regular = NewEngine(out var regularAwards);
+            regular.Observe(0f, Ground());
+            regular.Meter.Add(10);
+            regular.onRingTaunt(1f, ringEquipped: false);
+            Check(Has(regularAwards, "TAUNT") && !Has(regularAwards, "POSHANKA!"),
+                "taunting without the Poshanka tool gives the regular TAUNT bonus");
+
+            regular.onRingTaunt(3f, ringEquipped: false);
+            Check(regularAwards.Count(a => a.Name == "TAUNT") == 1,
+                "regular taunts retain their cooldown");
         }
 
         private static void Healing()
@@ -470,3 +498,4 @@ namespace Stylemeter.Sim
         }
     }
 }
+
