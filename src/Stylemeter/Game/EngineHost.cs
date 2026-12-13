@@ -383,6 +383,8 @@ namespace Stylemeter.Game
 
         public static void DoubleJump() => On(() => Engine.OnDoubleJump(Time.time));
 
+        public static void Backflip() => On(() => Engine.OnBackflip(Time.time));
+
         public static void Taunted() => On(() =>
         {
             var poshanka = ToolItemManager.GetToolByName(Tools.ThrowingRing);

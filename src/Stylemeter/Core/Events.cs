@@ -214,6 +214,7 @@ namespace Stylemeter.Core
         public const string Shaman = "Spell";
         public const string Cursed = "Cursed";
         public const string Cloakless = "Cloakless";
+        public const string Seafarer = "Seafarer";
     }
 
     // What kind of attack a hit was, from the path of the damaging object and its tool.

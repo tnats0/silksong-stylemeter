@@ -1,6 +1,6 @@
 # Stylemeter bonuses
 
-Stylemeter has 256 named bonuses in 14 sections. They are listed here in the same order as in the settings panel.
+Stylemeter has 257 named bonuses in 14 sections. They are listed here in the same order as in the settings panel.
 
 - The points are the base, before the multipliers for thread tension, height, bosses and the points multiplier from
   the menu. How they combine is in [MECHANICS.md](MECHANICS.md).
@@ -17,7 +17,7 @@ Stylemeter has 256 named bonuses in 14 sections. They are listed here in the sam
 | Section | Bonuses |
 |---|---|
 | [1. Needle](#1-needle) | 22 |
-| [2. Air and movement](#2-air-and-movement) | 22 |
+| [2. Air and movement](#2-air-and-movement) | 23 |
 | [3. Clashes and parries](#3-clashes-and-parries) | 7 |
 | [4. Silk skills](#4-silk-skills) | 13 |
 | [5. Crests](#5-crests) | 27 |
@@ -30,7 +30,7 @@ Stylemeter has 256 named bonuses in 14 sections. They are listed here in the sam
 | [12. Bosses](#12-bosses) | 57 |
 | [13. Multikills and combos](#13-multikills-and-combos) | 17 |
 | [14. Streaks and fight results](#14-streaks-and-fight-results) | 7 |
-| **Total** | **256** |
+| **Total** | **257** |
 
 ## 1. Needle
 
@@ -66,6 +66,7 @@ applies stacks on top of it.
 
 | Bonus | Points | How to earn it |
 |---|---|---|
+| BACKFLIP | 30 | Perform a backflip during a combo |
 | POGO | 15 | Three or more pogos without landing: the third pays 45, every next one 15 (POGO xN) |
 | 1-UP | 200 | Eight pogos without landing |
 | STAIRWAY | 100 | Pogo off three different enemies without landing |

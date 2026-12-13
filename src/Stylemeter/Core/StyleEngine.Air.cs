@@ -74,6 +74,14 @@ namespace Stylemeter.Core
                 air.DoubleJumped = true;
         }
 
+        public void OnBackflip(float now)
+        {
+            Now = now;
+            if (!Meter.InCombo)
+                return;
+            Give(Bonuses.BackFlip, Begin(null, false));
+        }
+
         private void ObserveAir()
         {
             if (!Hero.OnGround && air == null)

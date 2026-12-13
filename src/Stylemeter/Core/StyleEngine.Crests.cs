@@ -57,6 +57,9 @@ namespace Stylemeter.Core
                 if (swing != null && ++swing.Kills == 2)
                     Give(Bonuses.PierceTheHeavens, s);
             }
+
+            if (Hero.Crest == Crests.Seafarer && hit.Killed)
+                Give(Bonuses.piratePogo,s);
         }
     }
 }

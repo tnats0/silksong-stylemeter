@@ -114,6 +114,8 @@ namespace Stylemeter.Core
         public static readonly BonusDef GloryKill = new BonusDef("GLORY KILL", 120, Scaling.Action, Needle);
 
         // 2. Air and movement.
+
+        public static readonly BonusDef BackFlip = new BonusDef("BACKFLIP", 30, Scaling.Move, Air);
         public static readonly BonusDef Pogo = new BonusDef("pogo", 20, Scaling.Action, Air, silent: true);
         public static readonly BonusDef PogoChain = new BonusDef("POGO", 15, Scaling.Move, Air);
         public static readonly BonusDef OneUp = new BonusDef("1-UP", 200, Scaling.Move, Air);
@@ -172,6 +174,10 @@ namespace Stylemeter.Core
         public static readonly BonusDef Harvest = new BonusDef("HARVEST", 100, Scaling.Action, Crest);
         public static readonly BonusDef DontFearTheReaper =
             new BonusDef("DON'T FEAR THE REAPER", 120, Scaling.Action, Crest);
+
+
+        public static readonly BonusDef piratePogo = new BonusDef("HAR HAR HAR!", 100,Scaling.Action,Crest);
+
         public static readonly BonusDef WanderersLuck = new BonusDef("WANDERER'S LUCK", 50, Scaling.Action, Crest);
         public static readonly BonusDef LuckyStrike = new BonusDef("LUCKY STRIKE", 120, Scaling.Action, Crest);
         public static readonly BonusDef OldHabits = new BonusDef("OLD HABITS", 80, Scaling.Move, Crest);

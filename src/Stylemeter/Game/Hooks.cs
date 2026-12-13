@@ -230,6 +230,10 @@ namespace Stylemeter.Game
             if (__instance.dashingDown)
                 HookGuard.Run("down dash", EngineHost.DownDash);
         }
+
+        [HarmonyPostfix]
+        [HarmonyPatch(typeof(HeroAnimationController), "SetPlayBackflip")]
+        private static void AfterBackflip() => HookGuard.Run("backflip", EngineHost.Backflip);
     }
 
     // Tools and skills: every throw or cast goes through ThrowTool, and Flintslate's fire ends in SetElement.
@@ -253,7 +257,7 @@ namespace Stylemeter.Game
         private static void BeforeSetElement(HeroNailImbuement __instance, NailElements element) =>
             HookGuard.Run("flintslate", () =>
             {
-                if (__instance.CurrentElement == NailElements.Fire && element != NailElements.Fire)
+                if (__instance.GetCurrentElement(false) == NailElements.Fire && element != NailElements.Fire)
                     EngineHost.FlintslateExpired();
             });
     }
