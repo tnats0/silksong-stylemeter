@@ -50,6 +50,7 @@ namespace Stylemeter.Core
                 spoolFull = Hero.SilkMax > 0 && Hero.Silk >= Hero.SilkMax;
                 noCostGiven = false;
                 spoolDrainedAt = Never;
+                ResetSorrowCombo();
                 ResetComboTools();
             }
             if (to < 0)

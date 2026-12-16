@@ -262,6 +262,198 @@ namespace Stylemeter.Game
             });
     }
 
+    // Sea of Sorrow: reelbug collection, Deep Pearl state changes and Seafarer crest actions.
+    [HarmonyPatch]
+    internal static class SeaOfSorrowHooks
+    {
+        [HarmonyPrefix]
+        [HarmonyPatch(typeof(CollectableItem), nameof(CollectableItem.Collect), new[] { typeof(int), typeof(bool) })]
+        private static void BeforeCollect(CollectableItem __instance, out int __state) =>
+            __state = HookGuard.Get("collectable telemetry", () => __instance.CollectedAmount, -1);
+
+        [HarmonyPostfix]
+        [HarmonyPatch(typeof(CollectableItem), nameof(CollectableItem.Collect), new[] { typeof(int), typeof(bool) })]
+        private static void AfterCollect(CollectableItem __instance, int __state)
+        {
+            if (__state < 0)
+                return;
+            HookGuard.Run("collectable telemetry", () =>
+            {
+                var amount = __instance.CollectedAmount - __state;
+                if (amount > 0)
+                {
+                    var eventName = __instance is CollectableItemReelbug ? "REELBUG CAUGHT" : "ITEM COLLECTED";
+                    EngineHost.DlcEvent(eventName, $"name=\"{__instance.name}\" amount={amount}");
+                }
+            });
+        }
+
+        [HarmonyPostfix]
+        [HarmonyPatch(typeof(HeroController), "UseDeepPearl")]
+        private static void AfterDeepPearlUse() =>
+            HookGuard.Run("deep pearl", () => EngineHost.DlcEvent("DEEP PEARL", "shield consumed"));
+
+        [HarmonyPrefix]
+        [HarmonyPatch(typeof(HeroController), "NailHitEnemy", new[] { typeof(HealthManager), typeof(HitInstance) })]
+        private static void BeforeNailHit(HeroController __instance, out int __state) =>
+            __state = HookGuard.Get("deep pearl recharge", () => __instance.DeepPearlRechargeHitsLeft, -1);
+
+        [HarmonyPostfix]
+        [HarmonyPatch(typeof(HeroController), "NailHitEnemy", new[] { typeof(HealthManager), typeof(HitInstance) })]
+        private static void AfterNailHit(HeroController __instance, int __state)
+        {
+            if (__state < 0)
+                return;
+            HookGuard.Run("deep pearl recharge", () =>
+            {
+                var remaining = __instance.DeepPearlRechargeHitsLeft;
+                if (remaining != __state)
+                    EngineHost.DlcEvent("DEEP PEARL", $"recharge counter={__state}->{remaining}");
+            });
+        }
+
+        [HarmonyPostfix]
+        [HarmonyPatch(typeof(HeroController), "SeafarerToolKickoff")]
+        private static void AfterSeafarerKickoff() =>
+            HookGuard.Run("seafarer", () => EngineHost.DlcEvent("SEAFARER", "tool kickoff"));
+
+        [HarmonyPostfix]
+        [HarmonyPatch(typeof(HeroController), "SeafarerJumpRecoilLeft")]
+        private static void AfterSeafarerRecoilLeft() =>
+            HookGuard.Run("seafarer", () => EngineHost.DlcEvent("SEAFARER", "recoil direction=left"));
+
+        [HarmonyPostfix]
+        [HarmonyPatch(typeof(HeroController), "SeafarerJumpRecoilRight")]
+        private static void AfterSeafarerRecoilRight() =>
+            HookGuard.Run("seafarer", () => EngineHost.DlcEvent("SEAFARER", "recoil direction=right"));
+
+        [HarmonyPostfix]
+        [HarmonyPatch(typeof(HeroController), "SeafarerTearConsumePip")]
+        private static void AfterSeafarerTear(bool __result)
+        {
+            if (__result)
+                HookGuard.Run("seafarer", () => EngineHost.DlcEvent("SEAFARER", "tear pip consumed"));
+        }
+    }
+
+    // Cannonballs are prefab-driven rather than represented by a dedicated game type. Identify them by their runtime
+    // hierarchy name, then record contacts and successful damage through the game's generic collision/hit methods.
+    [HarmonyPatch]
+    internal static class CannonballHooks
+    {
+        private struct CannonballHit
+        {
+            public int HpBefore;
+            public int SourceId;
+            public string SourcePath;
+        }
+
+        private struct CannonballPlayerHit
+        {
+            public int HealthBefore;
+            public int SourceId;
+            public string SourcePath;
+        }
+
+        [HarmonyPostfix]
+        [HarmonyPatch(typeof(DamageHero), "OnTriggerEnter2D", new[] { typeof(Collider2D) })]
+        private static void AfterTriggerEnter(DamageHero __instance, Collider2D collision) =>
+            HookGuard.Run("cannonball contact", () =>
+                ReportContact(__instance.gameObject, collision ? collision.gameObject : null));
+
+        [HarmonyPostfix]
+        [HarmonyPatch(typeof(DamageHero), "OnCollisionEnter2D", new[] { typeof(Collision2D) })]
+        private static void AfterCollisionEnter(DamageHero __instance, Collision2D collision) =>
+            HookGuard.Run("cannonball contact", () =>
+                ReportContact(__instance.gameObject, collision != null ? collision.gameObject : null));
+
+        [HarmonyPrefix]
+        [HarmonyPatch(typeof(HealthManager), nameof(HealthManager.Hit))]
+        private static void BeforeEnemyHit(HealthManager __instance, HitInstance hitInstance,
+            out CannonballHit __state) =>
+            __state = HookGuard.Get("cannonball enemy hit", () =>
+            {
+                if (!TryCannonball(hitInstance.Source, out var path))
+                    return default(CannonballHit);
+                return new CannonballHit
+                {
+                    HpBefore = __instance.hp,
+                    SourceId = hitInstance.Source.GetInstanceID(),
+                    SourcePath = path,
+                };
+            }, default(CannonballHit));
+
+        [HarmonyPostfix]
+        [HarmonyPatch(typeof(HealthManager), nameof(HealthManager.Hit))]
+        private static void AfterEnemyHit(HealthManager __instance, CannonballHit __state)
+        {
+            if (string.IsNullOrEmpty(__state.SourcePath))
+                return;
+            HookGuard.Run("cannonball enemy hit", () =>
+            {
+                if (__instance.hp < __state.HpBefore)
+                    EngineHost.DlcEvent("CANNONBALL HIT",
+                        $"sourceId={__state.SourceId} target=\"{__instance.name}\" killed={__instance.GetIsDead()}");
+            });
+        }
+
+        [HarmonyPrefix]
+        [HarmonyPatch(typeof(HeroController), nameof(HeroController.TakeDamage))]
+        private static void BeforePlayerHit(HeroController __instance, GameObject go,
+            out CannonballPlayerHit __state) =>
+            __state = HookGuard.Get("cannonball player hit", () =>
+            {
+                if (!TryCannonball(go, out var path))
+                    return default(CannonballPlayerHit);
+                var data = __instance.playerData ?? PlayerData.instance;
+                return new CannonballPlayerHit
+                {
+                    HealthBefore = data == null ? -1 : data.health,
+                    SourceId = go.GetInstanceID(),
+                    SourcePath = path,
+                };
+            }, default(CannonballPlayerHit));
+
+        [HarmonyPostfix]
+        [HarmonyPatch(typeof(HeroController), nameof(HeroController.TakeDamage))]
+        private static void AfterPlayerHit(HeroController __instance, CannonballPlayerHit __state)
+        {
+            if (string.IsNullOrEmpty(__state.SourcePath) || __state.HealthBefore < 0)
+                return;
+            HookGuard.Run("cannonball player hit", () =>
+            {
+                var data = __instance.playerData ?? PlayerData.instance;
+                if (data != null && data.health < __state.HealthBefore)
+                    EngineHost.DlcEvent("CANNONBALL HIT PLAYER",
+                        $"sourceId={__state.SourceId} source=\"{__state.SourcePath}\"");
+            });
+        }
+
+        private static void ReportContact(GameObject source, GameObject target)
+        {
+            if (!TryCannonball(source, out var sourcePath))
+                return;
+            var targetType = target && target.GetComponentInParent<HeroController>() ? "hero"
+                : target && target.GetComponentInParent<HealthManager>() ? "health"
+                : "world";
+            EngineHost.DlcEvent("CANNONBALL CONTACT",
+                $"sourceId={source.GetInstanceID()} source=\"{sourcePath}\" target={targetType}"
+                    + (target ? $" targetName=\"{target.name}\"" : ""));
+        }
+
+        private static bool TryCannonball(GameObject source, out string path)
+        {
+            path = source ? Describe.PathOf(source) : null;
+            if (string.IsNullOrEmpty(path))
+                return false;
+            var cannonball = path.IndexOf("cannonball", StringComparison.OrdinalIgnoreCase) >= 0
+                || path.IndexOf("cannon ball", StringComparison.OrdinalIgnoreCase) >= 0
+                || path.IndexOf("cannon_ball", StringComparison.OrdinalIgnoreCase) >= 0;
+            return cannonball || (path.IndexOf("blueblood", StringComparison.OrdinalIgnoreCase) >= 0
+                && path.IndexOf("ball", StringComparison.OrdinalIgnoreCase) >= 0);
+        }
+    }
+
     // Cross Stitch parries and Scuttlebrace evades, both decided in CheckParry; the evade flag is private.
     [HarmonyPatch]
     internal static class ParryHooks

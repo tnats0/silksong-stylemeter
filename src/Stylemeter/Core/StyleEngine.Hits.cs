@@ -51,6 +51,8 @@ namespace Stylemeter.Core
             GlideAttack(hit);
 
             var wear = HitPoints(hit, s);
+            CheckIslandAmbush(s);
+            RecordSorrowRegion(s);
             if (Attacks.IsNeedle(hit.Kind))
             {
                 SwingHit(hit, s);

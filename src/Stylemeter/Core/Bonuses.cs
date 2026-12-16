@@ -291,6 +291,9 @@ namespace Stylemeter.Core
         public static readonly BonusDef AwMan = new BonusDef("AW MAN", 0, Scaling.Flat, World);
         public static readonly BonusDef DominoEffect = new BonusDef("DOMINO EFFECT", 150, Scaling.Move, World);
         public static readonly BonusDef ThisIsSparta = new BonusDef("THIS IS SPARTA!", 150, Scaling.Move, World);
+        public static readonly BonusDef IslandCircuit = new BonusDef("ISLAND CIRCUIT", 80, Scaling.Move, World);
+        public static readonly BonusDef ShoreToShadow = new BonusDef("SHORE TO SHADOW", 100, Scaling.Move, World);
+        public static readonly BonusDef IslandAmbush = new BonusDef("ISLAND AMBUSH", 50, Scaling.Action, World);
 
         // 11. Enemies.
         public static readonly BonusDef Severed = new BonusDef("SEVERED", 40, Scaling.Action, Enemy);

@@ -215,6 +215,61 @@ namespace Stylemeter.Sim
             Check(!Has(calm, "CROSSFIRE"), "enemies hurting each other outside a fight give nothing");
         }
 
+        private static void IslandBonuses()
+        {
+            var e = NewEngine(out var awards);
+            var hero = Ground();
+            hero.Scene = "Bay_Fort_01";
+            hero.MapZone = "BAY_FORT";
+            e.Observe(0f, hero);
+            e.OnHit(Hit(0f, Enemy(1), AttackKind.NeedleSide, 20, 10));
+            Check(Has(awards, "ISLAND AMBUSH"),
+                "the first enemy hit within 2 s of entering an island scene is ISLAND AMBUSH");
+
+            hero.Scene = "Coral_Caverns_01";
+            hero.MapZone = "CORAL_CAVERNS";
+            e.Observe(0.5f, hero);
+            e.OnHit(Hit(0.5f, Enemy(2), AttackKind.NeedleSide, 20, 10));
+            hero.Scene = "Coral_Caverns_02";
+            e.Observe(0.75f, hero);
+            e.OnHit(Hit(0.75f, Enemy(8), AttackKind.NeedleSide, 20, 10));
+            Check(!Has(awards, "ISLAND CIRCUIT"), "repeating a region does not advance ISLAND CIRCUIT");
+            hero.Scene = "Kelp_Forest_01";
+            hero.MapZone = "KELP_FOREST";
+            e.Observe(1f, hero);
+            e.OnHit(Hit(1f, Enemy(3), AttackKind.NeedleSide, 20, 10));
+            Check(Has(awards, "ISLAND CIRCUIT"),
+                "three distinct Sea of Sorrow regions during a combo are ISLAND CIRCUIT");
+
+            var shore = NewEngine(out var shoreAwards);
+            var island = Ground();
+            island.Scene = "Bay_Fort_01";
+            island.MapZone = "BAY_FORT";
+            shore.Observe(0f, island);
+            shore.OnHit(Hit(0f, Enemy(4), AttackKind.NeedleSide, 20, 10));
+            var deep = island;
+            deep.Scene = "Undersea_01";
+            deep.MapZone = "UNDERSEA";
+            shore.Observe(0.5f, deep);
+            shore.OnHit(Hit(0.5f, Enemy(5), AttackKind.NeedleSide, 20, 10));
+            Check(Has(shoreAwards, "SHORE TO SHADOW"),
+                "scoring on an island and in UNDERSEA during one combo is SHORE TO SHADOW");
+
+            var late = NewEngine(out var lateAwards);
+            var entry = Ground();
+            entry.Scene = "Coral_Caverns_01";
+            entry.MapZone = "CORAL_CAVERNS";
+            late.Observe(0f, entry);
+            late.OnHit(Hit(0f, Enemy(6), AttackKind.NeedleSide, 20, 10));
+            entry.Scene = "Kelp_Forest_01";
+            entry.MapZone = "KELP_FOREST";
+            late.Observe(1f, entry);
+            late.OnHit(Hit(3.1f, Enemy(7), AttackKind.NeedleSide, 20, 10));
+            Check(lateAwards.Count(a => a.Name == "ISLAND AMBUSH") == 1,
+                "ISLAND AMBUSH cannot be repeated after the first hit in a scene");
+            Check(Has(lateAwards, "ISLAND CIRCUIT") == false, "two distinct island regions are not ISLAND CIRCUIT");
+        }
+
         private static void EnemyKinds()
         {
             var e = NewEngine(out var awards);
@@ -288,6 +343,13 @@ namespace Stylemeter.Sim
                 w.OnPogoBounce(i * 0.4f);
             }
             Check(Has(wand, "OLD HABITS"), "five pogos in a row with the Wanderer crest are OLD HABITS");
+
+            var sea = NewEngine(out var seafarer);
+            sea.Observe(0f, Ground(crest: Crests.Seafarer));
+            sea.OnHit(Hit(0f, Enemy(1), AttackKind.NeedleSide, 20, -5, killed: true));
+            Check(!Has(seafarer, "HAR HAR HAR!"), "a Seafarer kill without a pogo is not HAR HAR HAR!");
+            sea.OnHit(Hit(0.5f, Enemy(2), AttackKind.NeedleDown, 20, -5, killed: true));
+            Check(Has(seafarer, "HAR HAR HAR!"), "a Seafarer pogo kill is HAR HAR HAR!");
 
             var x = NewEngine(out var witch);
             x.Observe(0f, Ground(crest: Crests.Witch));

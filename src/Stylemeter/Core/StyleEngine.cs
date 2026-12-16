@@ -81,6 +81,8 @@ namespace Stylemeter.Core
             Now = now;
             var was = Hero;
             Hero = hero;
+            if (was.Scene != hero.Scene || was.MapZone != hero.MapZone)
+                OnAreaChanged(now, hero.MapZone);
             Height.Observe(now, hero.OnGround, hero.OnWall);
             ObserveRun();
             ObserveAir();

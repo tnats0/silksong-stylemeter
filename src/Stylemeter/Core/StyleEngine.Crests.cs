@@ -58,8 +58,8 @@ namespace Stylemeter.Core
                     Give(Bonuses.PierceTheHeavens, s);
             }
 
-            if (Hero.Crest == Crests.Seafarer && hit.Killed)
-                Give(Bonuses.piratePogo,s);
+            if (Hero.Crest == Crests.Seafarer && hit.Kind == AttackKind.NeedleDown && hit.Killed)
+                Give(Bonuses.piratePogo, s);
         }
     }
 }

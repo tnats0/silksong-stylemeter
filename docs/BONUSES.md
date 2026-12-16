@@ -1,6 +1,6 @@
 # Stylemeter bonuses
 
-Stylemeter has 257 named bonuses in 14 sections. They are listed here in the same order as in the settings panel.
+Stylemeter has 260 named bonuses in 14 sections. They are listed here in the same order as in the settings panel.
 
 - The points are the base, before the multipliers for thread tension, height, bosses and the points multiplier from
   the menu. How they combine is in [MECHANICS.md](MECHANICS.md).
@@ -25,12 +25,12 @@ Stylemeter has 257 named bonuses in 14 sections. They are listed here in the sam
 | [7. Support tools](#7-support-tools) | 14 |
 | [8. Needolin](#8-needolin) | 3 |
 | [9. Healing and health](#9-healing-and-health) | 8 |
-| [10. Elements and world](#10-elements-and-world) | 17 |
+| [10. Elements and world](#10-elements-and-world) | 20 |
 | [11. Enemies](#11-enemies) | 9 |
 | [12. Bosses](#12-bosses) | 57 |
 | [13. Multikills and combos](#13-multikills-and-combos) | 17 |
 | [14. Streaks and fight results](#14-streaks-and-fight-results) | 7 |
-| **Total** | **257** |
+| **Total** | **260** |
 
 ## 1. Needle
 
@@ -255,6 +255,9 @@ Each attack tool has a thread of its own.
 | AW MAN | 0 | An explosion hits Hornet: a joke, no points |
 | DOMINO EFFECT | 150 | Explosive enemies (Miremite, Swamp Squit, Flintbeetle) set each other off, three in a chain, during a combo |
 | THIS IS SPARTA! | 150 | An enemy you hit falls out of the room within 4 s, during a combo |
+| ISLAND CIRCUIT | 80 | During one combo, score in three different Sea of Sorrow map regions |
+| SHORE TO SHADOW | 100 | Score once in a Sea of Sorrow island region and once in UNDERSEA during one combo |
+| ISLAND AMBUSH | 50 | Hit an enemy within 2 s of entering a Sea of Sorrow island scene |
 
 ## 11. Enemies
 

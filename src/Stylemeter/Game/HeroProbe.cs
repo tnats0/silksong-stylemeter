@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using Stylemeter.Core;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using Gameplay = GlobalSettings.Gameplay;
 
 namespace Stylemeter.Game
@@ -20,6 +21,8 @@ namespace Stylemeter.Game
             var cs = hero.cState;
             var body = hero.Body;
             var crest = pd.CurrentCrestID;
+            var gm = GameManager.instance;
+            var gameMap = gm ? gm.gameMap : null;
             state = new HeroState
             {
                 OnGround = cs.onGround,
@@ -33,6 +36,8 @@ namespace Stylemeter.Game
                 SkillCost = pd.SilkSkillCost,
                 Dead = cs.dead,
                 Crest = crest,
+                Scene = SceneManager.GetActiveScene().name,
+                MapZone = gameMap ? gameMap.GetCurrentMapZone().ToString() : "",
                 HunterStage = HunterStage(hero, crest),
                 InRage = hero.WarriorState.IsInRageMode,
                 InReaperMode = hero.ReaperState.IsInReaperMode,

@@ -245,7 +245,14 @@ namespace Stylemeter.Game
         public static void ToolUsed(ToolItem tool, bool auto)
         {
             ToolWatch.ToolThrown(tool);
+            DlcEvent("TOOL", $"name=\"{tool.name}\" type={tool.Type} auto={auto}");
             On(() => Engine.OnToolUsed(Time.time, tool.name, tool.Type == ToolItemType.Skill, auto));
+        }
+
+        public static void DlcEvent(string eventName, string details)
+        {
+            if (Plugin.LogStyle.Value)
+                Plugin.Out($"DLC {eventName} {details} scene={SceneManager.GetActiveScene().name}");
         }
 
         public static void FlintslateExpired() => On(() => Engine.OnFlintslateExpired(Time.time));

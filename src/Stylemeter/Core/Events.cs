@@ -63,6 +63,8 @@ namespace Stylemeter.Core
         public bool Dead;
         // Crest by its game ID (Crests), Hunter focus stage (0, 1 or 2), Beast rage and Reaper harvest.
         public string Crest;
+        public string Scene;
+        public string MapZone;
         public int HunterStage;
         public bool InRage;
         public bool InReaperMode;
