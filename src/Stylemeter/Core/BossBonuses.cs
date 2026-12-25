@@ -61,6 +61,14 @@ namespace Stylemeter.Core
             ["LOST_LACE"] = Win("FINAL CUT", 1000),
             ["ABYSS_MASS"] = Win("NO SAVIOUR"),
             [VoidMossMother] = Win("INTO THE VOID", 600),
+
+            ["BAY_GULL_BOSS"]  = Win("HIT THE BIG BIRD WITH ONE NEEDLE",500),
+            ["BAY_PIRATE_BOSS"] = Win("LORD OF THE SEVEN SEAS",500),
+            ["BAY_PIRATE_KELP"] = Win("DROWNED CAPTAIN",500),
+            ["BAY_BLUE_ANGEL"] = Win("BAY HARBOR HUNTER",500),
+            ["BAY_BLUE_WHALE"] = Win("BAY HARBOR HUNTER",500),
+            ["BAY_BLUE_WHALE_BC"] = Win("BAY HARBOR HUNTER",500),
+         
         };
 
         // The named win, or FINALE for a boss without a name of its own.
