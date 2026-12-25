@@ -1,6 +1,6 @@
 # Stylemeter bonuses
 
-Stylemeter has 260 named bonuses in 14 sections. They are listed here in the same order as in the settings panel.
+Stylemeter has 262 named bonuses in 14 sections. They are listed here in the same order as in the settings panel.
 
 - The points are the base, before the multipliers for thread tension, height, bosses and the points multiplier from
   the menu. How they combine is in [MECHANICS.md](MECHANICS.md).
@@ -61,6 +61,7 @@ applies stacks on top of it.
 | BACKSTITCH | 60 | Kill an enemy with a slash into its back |
 | PATIENCE | 100 | Kill with a charged slash held for 10 s or more |
 | GLORY KILL | 120 | Kill a stunned enemy with a down slash |
+| FATALITY | 120 | Kill a stunned enemy with a needle charge |
 
 ## 2. Air and movement
 
@@ -210,6 +211,7 @@ Each attack tool has a thread of its own.
 | SAVED BY THE BELL | 100 | Warding Bell blocks an enemy hit during a bind, in a combo |
 | DOUBLE KNOT | 80 | Multibinder: both stages of one bind finish during a combo |
 | RESERVE TANK | 80 | Use Reserve Bind during a combo |
+| SEVENFOLD SHELL | 120 | Deep Pearl: recharge it with seven enemy hits without taking damage in between |
 | DEATH DEFIANCE | 200 | Fractured Mask breaks and saves Hornet from a lethal hit |
 | LOADED DICE | 150 | Magnetite Dice cancel a hit on Hornet during a combo |
 

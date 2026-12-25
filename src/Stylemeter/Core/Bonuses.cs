@@ -112,6 +112,7 @@ namespace Stylemeter.Core
         public static readonly BonusDef Backstitch = new BonusDef("BACKSTITCH", 60, Scaling.Action, Needle);
         public static readonly BonusDef Patience = new BonusDef("PATIENCE", 100, Scaling.Action, Needle);
         public static readonly BonusDef GloryKill = new BonusDef("GLORY KILL", 120, Scaling.Action, Needle);
+        public static readonly BonusDef Fatality = new BonusDef("FATALITY",120,Scaling.Action,Needle);
 
         // 2. Air and movement.
 
@@ -172,9 +173,7 @@ namespace Stylemeter.Core
         public static readonly BonusDef ApexPredator = new BonusDef("APEX PREDATOR", 80, Scaling.Move, Crest);
         public static readonly BonusDef Trophy = new BonusDef("TROPHY", 80, Scaling.Action, Crest);
         public static readonly BonusDef Harvest = new BonusDef("HARVEST", 100, Scaling.Action, Crest);
-        public static readonly BonusDef DontFearTheReaper =
-            new BonusDef("DON'T FEAR THE REAPER", 120, Scaling.Action, Crest);
-
+        public static readonly BonusDef DontFearTheReaper = new BonusDef("DON'T FEAR THE REAPER", 120, Scaling.Action, Crest);
 
         public static readonly BonusDef piratePogo = new BonusDef("HAR HAR HAR!", 100,Scaling.Action,Crest);
 
@@ -239,6 +238,7 @@ namespace Stylemeter.Core
         public static readonly BonusDef Boomerang = new BonusDef("BOOMERANG", 60, Scaling.Action, Tool);
         public static readonly BonusDef TrickShot = new BonusDef("TRICK SHOT", 120, Scaling.Action, Tool);
         public static readonly BonusDef WallRide = new BonusDef("WALL RIDE", 100, Scaling.Action, Tool);
+        public static readonly BonusDef SevenfoldShell = new BonusDef("SEVENFOLD SHELL",100,Scaling.Action, Tool);
 
         // 7. Defensive and support tools.
         public static readonly BonusDef BuzzCut = new BonusDef("BUZZ CUT", 60, Scaling.Action, Support);

@@ -255,6 +255,13 @@ namespace Stylemeter.Game
                 Plugin.Out($"DLC {eventName} {details} scene={SceneManager.GetActiveScene().name}");
         }
 
+        public static void DeepPearlUsed(int hitsLeft) =>
+            On(() => Engine.OnDeepPearlUsed(Time.time, hitsLeft));
+
+        public static void DeepPearlRechargeHit(HealthManager target, int before, int after) =>
+            On(() => Engine.OnDeepPearlRechargeHit(Time.time, before, after,
+                EnemyRegistry.Get(target).IsBoss));
+
         public static void FlintslateExpired() => On(() => Engine.OnFlintslateExpired(Time.time));
 
         public static void GlideStarted() => On(() => Engine.OnGlideStarted(Time.time));

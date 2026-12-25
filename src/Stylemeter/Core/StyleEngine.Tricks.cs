@@ -59,6 +59,8 @@ namespace Stylemeter.Core
                 Give(Bonuses.Backstitch, s);
             if (hit.Stunned && hit.Kind == AttackKind.NeedleDown)
                 Give(Bonuses.GloryKill, s);
+            if (hit.Stunned && hit.Kind == AttackKind.NeedleCharge)
+                Give(Bonuses.Fatality,s);
         }
 
         // The Witch's down whip: three in one air series is CAT'S CRADLE.

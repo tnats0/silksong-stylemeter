@@ -270,6 +270,32 @@ namespace Stylemeter.Sim
             Check(Has(lateAwards, "ISLAND CIRCUIT") == false, "two distinct island regions are not ISLAND CIRCUIT");
         }
 
+        private static void DeepPearlBonus()
+        {
+            var e = NewEngine(out var awards);
+            e.OnDeepPearlUsed(0f, 7);
+            for (var before = 7; before > 0; before--)
+                e.OnDeepPearlRechargeHit(8f - before, before, before - 1, vsBoss: false);
+            Check(awards.Count(a => a.Name == "SEVENFOLD SHELL") == 1,
+                "seven qualifying enemy hits recharge Deep Pearl and award SEVENFOLD SHELL");
+
+            var interrupted = NewEngine(out var interruptedAwards);
+            interrupted.OnDeepPearlUsed(0f, 7);
+            interrupted.OnDeepPearlRechargeHit(0.5f, 7, 6, vsBoss: false);
+            interrupted.OnHeroDamaged(1f, soft: false);
+            for (var before = 6; before > 0; before--)
+                interrupted.OnDeepPearlRechargeHit(1f + 7 - before, before, before - 1, vsBoss: false);
+            Check(!Has(interruptedAwards, "SEVENFOLD SHELL"),
+                "damage between recharge hits resets the SEVENFOLD SHELL sequence");
+
+            var differentCount = NewEngine(out var differentCountAwards);
+            differentCount.OnDeepPearlUsed(0f, 6);
+            for (var before = 6; before > 0; before--)
+                differentCount.OnDeepPearlRechargeHit(8f - before, before, before - 1, vsBoss: false);
+            Check(!Has(differentCountAwards, "SEVENFOLD SHELL"),
+                "a recharge cycle that does not start at seven hits is not SEVENFOLD SHELL");
+        }
+
         private static void EnemyKinds()
         {
             var e = NewEngine(out var awards);

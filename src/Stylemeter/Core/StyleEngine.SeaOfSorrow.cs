@@ -5,7 +5,9 @@ namespace Stylemeter.Core
     internal sealed partial class StyleEngine
     {
         private const float IslandAmbushWindow = 2f;
+        private const int DeepPearlRechargeHitTarget = 7;
         private readonly HashSet<string> sorrowRegionsThisCombo = new HashSet<string>();
+        private int deepPearlRechargeRemaining;
         private float islandAmbushUntil = Never;
         private bool islandAmbushPending;
         private bool islandAmbushGiven;
@@ -13,6 +15,31 @@ namespace Stylemeter.Core
         private bool scoredUndersea;
         private bool islandCircuitGiven;
         private bool shoreToShadowGiven;
+
+        public void OnDeepPearlUsed(float now, int hitsLeft)
+        {
+            Now = now;
+            deepPearlRechargeRemaining = hitsLeft == DeepPearlRechargeHitTarget ? hitsLeft : 0;
+        }
+
+        public void OnDeepPearlRechargeHit(float now, int before, int after, bool vsBoss)
+        {
+            Now = now;
+            if (deepPearlRechargeRemaining <= 0)
+                return;
+
+            if (before != deepPearlRechargeRemaining || after != before - 1)
+            {
+                ResetDeepPearlRecharge();
+                return;
+            }
+
+            deepPearlRechargeRemaining = after;
+            if (after == 0)
+                Give(Bonuses.SevenfoldShell, Begin(null, vsBoss));
+        }
+
+        private void ResetDeepPearlRecharge() => deepPearlRechargeRemaining = 0;
 
         private void OnAreaChanged(float now, string mapZone)
         {

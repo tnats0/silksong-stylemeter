@@ -38,6 +38,7 @@ namespace Stylemeter.Sim
             Elements();
             Environment();
             IslandBonuses();
+            DeepPearlBonus();
             EnemyKinds();
             CrestBonuses();
             NeedleExtras();

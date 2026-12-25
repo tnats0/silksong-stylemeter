@@ -93,6 +93,7 @@ namespace Stylemeter.Core
 
         public void OnSceneChanged()
         {
+            ResetDeepPearlRecharge();
             BossSceneChanged();
             ClearEnemyState();
             enemies.Clear();

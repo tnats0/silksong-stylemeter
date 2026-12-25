@@ -172,6 +172,7 @@ namespace Stylemeter.Core
         public void OnHeroDamaged(float now, bool soft, bool explosion = false)
         {
             Now = now;
+            ResetDeepPearlRecharge();
             pendingGraze = Never;
             needleStreak = 0;
             clashes.Clear();
@@ -200,6 +201,7 @@ namespace Stylemeter.Core
         public void OnHeroDied(float now)
         {
             Now = now;
+            ResetDeepPearlRecharge();
             Meter.EndCombo();
             air = null;
             boss = null;
@@ -208,6 +210,7 @@ namespace Stylemeter.Core
         // Quitting to the menu ends the combo; it must not wait frozen for the next load.
         public void OnQuitToMenu()
         {
+            ResetDeepPearlRecharge();
             Meter.EndCombo();
             air = null;
         }

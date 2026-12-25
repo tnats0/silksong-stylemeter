@@ -290,8 +290,12 @@ namespace Stylemeter.Game
 
         [HarmonyPostfix]
         [HarmonyPatch(typeof(HeroController), "UseDeepPearl")]
-        private static void AfterDeepPearlUse() =>
-            HookGuard.Run("deep pearl", () => EngineHost.DlcEvent("DEEP PEARL", "shield consumed"));
+        private static void AfterDeepPearlUse(HeroController __instance) =>
+            HookGuard.Run("deep pearl", () =>
+            {
+                EngineHost.DlcEvent("DEEP PEARL", "shield consumed");
+                EngineHost.DeepPearlUsed(__instance.DeepPearlRechargeHitsLeft);
+            });
 
         [HarmonyPrefix]
         [HarmonyPatch(typeof(HeroController), "NailHitEnemy", new[] { typeof(HealthManager), typeof(HitInstance) })]
@@ -308,7 +312,11 @@ namespace Stylemeter.Game
             {
                 var remaining = __instance.DeepPearlRechargeHitsLeft;
                 if (remaining != __state)
+                {
                     EngineHost.DlcEvent("DEEP PEARL", $"recharge counter={__state}->{remaining}");
+
+//                    EngineHost.DeepPearlRechargeHit(, __state, remaining); !!
+                }
             });
         }
 

@@ -15,8 +15,9 @@ and reelbugs. For more detailed gameplay hooks, I consulted independent guides t
 [bosses](https://silksongseaofsorrow.wiki/guides/sea-of-sorrow-bosses). The guides are not official; verify details
 and event hooks against the game before implementation.
 
-Implemented using the installed game's map-zone identifiers: #1, #6, and #9. The other island/raider ideas remain
-proposals until their encounter-specific triggers can be identified reliably in-game.
+Implemented in Stylemeter: #1, #6, and #9 use installed-game map-zone identifiers; #25 uses the game's Deep Pearl
+recharge counter and hit event. The other ideas remain proposals until their required triggers can be identified
+reliably in-game.
 
 ## Island and raider encounters
 
