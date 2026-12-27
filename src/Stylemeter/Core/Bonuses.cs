@@ -187,8 +187,7 @@ namespace Stylemeter.Core
         public static readonly BonusDef Hexed = new BonusDef("HEXED", 100, Scaling.Action, Crest);
         public static readonly BonusDef Rooted = new BonusDef("ROOTED", 150, Scaling.Action, Crest);
         public static readonly BonusDef DrillBit = new BonusDef("DRILL BIT", 60, Scaling.Action, Crest);
-        public static readonly BonusDef PierceTheHeavens =
-            new BonusDef("PIERCE THE HEAVENS", 150, Scaling.Action, Crest);
+        public static readonly BonusDef PierceTheHeavens = new BonusDef("PIERCE THE HEAVENS", 150, Scaling.Action, Crest);
         public static readonly BonusDef VengefulSpirit = new BonusDef("VENGEFUL SPIRIT", 50, Scaling.Action, Crest);
         public static readonly BonusDef Spellbound = new BonusDef("SPELLBOUND", 60, Scaling.Action, Crest);
         public static readonly BonusDef CursedBlade = new BonusDef("CURSED BLADE", 50, Scaling.Action, Crest);
@@ -224,8 +223,7 @@ namespace Stylemeter.Core
         public static readonly BonusDef Screwed = new BonusDef("SCREWED", 80, Scaling.Action, Tool);
         public static readonly BonusDef Roadkill = new BonusDef("ROADKILL", 60, Scaling.Action, Tool);
         public static readonly BonusDef Wingman = new BonusDef("WINGMAN", 50, Scaling.Action, Tool);
-        public static readonly BonusDef FistfulOfRosaries =
-            new BonusDef("FISTFUL OF ROSARIES", 60, Scaling.Action, Tool);
+        public static readonly BonusDef FistfulOfRosaries = new BonusDef("FISTFUL OF ROSARIES", 60, Scaling.Action, Tool);
         public static readonly BonusDef MakeItRain = new BonusDef("MAKE IT RAIN", 100, Scaling.Action, Tool);
         public static readonly BonusDef LightningRod = new BonusDef("LIGHTNING ROD", 80, Scaling.Action, Tool);
         public static readonly BonusDef ShesOnFire = new BonusDef("SHE'S ON FIRE!", 120, Scaling.Action, Tool);
@@ -243,8 +241,7 @@ namespace Stylemeter.Core
         // 7. Defensive and support tools.
         public static readonly BonusDef BuzzCut = new BonusDef("BUZZ CUT", 60, Scaling.Action, Support);
         public static readonly BonusDef MirrorMatch = new BonusDef("MIRROR MATCH", 80, Scaling.Action, Support);
-        public static readonly BonusDef SubstitutionJutsu =
-            new BonusDef("SUBSTITUTION JUTSU", 100, Scaling.Action, Support);
+        public static readonly BonusDef SubstitutionJutsu = new BonusDef("SUBSTITUTION JUTSU", 100, Scaling.Action, Support);
         public static readonly BonusDef WillOWisp = new BonusDef("WILL-O'-WISP", 50, Scaling.Action, Support);
         public static readonly BonusDef Conductor = new BonusDef("CONDUCTOR", 100, Scaling.Action, Support);
         public static readonly BonusDef LiveWire = new BonusDef("LIVE WIRE", 60, Scaling.Move, Support);

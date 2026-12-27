@@ -59,7 +59,7 @@ namespace Stylemeter.Core
                 Give(Bonuses.Backstitch, s);
             if (hit.Stunned && hit.Kind == AttackKind.NeedleDown)
                 Give(Bonuses.GloryKill, s);
-            if (hit.Stunned && hit.Kind == AttackKind.NeedleCharge)
+            if (hit.Stunned && hit.Killed && hit.Kind == AttackKind.NeedleCharge)
                 Give(Bonuses.Fatality,s);
         }
 
