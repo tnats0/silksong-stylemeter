@@ -106,12 +106,7 @@ namespace Stylemeter.Core
             Give(Bonuses.WitchTime, Begin(null, enemy != null && enemy.IsBoss));
         }
 
-        public void OnTaunt(float now)
-        {
-            onRingTaunt(now, false);
-        }
-
-        public void onRingTaunt(float now, bool ringEquipped)
+        public void OnTaunt(float now, bool ringEquipped=false)
         {
             Now = now;
             if (Meter.InCombo && now - lastTauntBonus > Tuning.TauntCooldown && ringEquipped)

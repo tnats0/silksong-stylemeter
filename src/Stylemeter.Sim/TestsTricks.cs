@@ -248,6 +248,34 @@ namespace Stylemeter.Sim
             side.Stunned = true;
             g.OnHit(side);
             Check(glory.Count(a => a.Name == "GLORY KILL") == 1, "a side slash on a stunned enemy is not GLORY KILL");
+
+            var f = NewEngine(out var fatals);
+            f.Observe(0f,Ground());
+            var charge = Hit(0.1f,Enemy(1),AttackKind.NeedleCharge,20,-5,killed:true);
+
+            charge.Stunned = false;
+            f.OnHit(charge);
+
+            Check(!Has(fatals,"FATALITY"),"a kill to a non-stunned enemy with a needle charge is no FATALITY");
+
+            var downstrike = Hit(0.1f,Enemy(1),AttackKind.NeedleDown,20,-5,killed:true);
+            downstrike.Stunned = true;
+            f.OnHit(downstrike);
+
+            Check(!Has(fatals,"FATALITY"),"killing a stunned enemy with a down strike is no FATALITY");
+
+            var nonlethalstrike = Hit(0.1f,Enemy(1),AttackKind.NeedleSide,20,10,killed:false);
+
+            nonlethalstrike.Stunned = true;
+            f.OnHit(nonlethalstrike);
+
+            Check(!Has(fatals,"FATALITY"),"a non-lethal strike to a stunned enemy is no FATALITY");
+
+            charge.Stunned = true;
+            f.OnHit(charge);
+
+            Check(Has(fatals,"FATALITY"),"a kill to a stunned enemy with a needle charge is FATALITY");
+
         }
 
         private static void WorldTricks()

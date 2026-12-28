@@ -349,21 +349,21 @@ namespace Stylemeter.Sim
         {
             var e = NewEngine(out var awards);
             e.Observe(0f, Ground());
-            e.onRingTaunt(0f, ringEquipped: true);
+            e.OnTaunt(0f, ringEquipped: true);
             Check(Near(awards.FirstOrDefault(a => a.Name == "POSHANKA!").Total, 25f),
                 "Poshanka taunting awards points outside a combo");
-            e.onRingTaunt(1f, ringEquipped: true);
+            e.OnTaunt(1f, ringEquipped: true);
             Check(awards.Count(a => a.Name == "POSHANKA!") == 2,
                 "each taunt with the Poshanka tool awards its bonus");
 
             var regular = NewEngine(out var regularAwards);
             regular.Observe(0f, Ground());
             regular.Meter.Add(10);
-            regular.onRingTaunt(1f, ringEquipped: false);
+            regular.OnTaunt(0f);
             Check(Has(regularAwards, "TAUNT") && !Has(regularAwards, "POSHANKA!"),
                 "taunting without the Poshanka tool gives the regular TAUNT bonus");
 
-            regular.onRingTaunt(3f, ringEquipped: false);
+            regular.OnTaunt(3f, ringEquipped: false);
             Check(regularAwards.Count(a => a.Name == "TAUNT") == 1,
                 "regular taunts retain their cooldown");
         }

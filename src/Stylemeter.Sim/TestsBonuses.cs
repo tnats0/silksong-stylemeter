@@ -479,6 +479,7 @@ namespace Stylemeter.Sim
             d.Observe(9f, Air(-1f));
             d.OnHit(Hit(9.1f, Enemy(5), AttackKind.NeedleSide, 20, -5, killed: true));
             Check(!Has(drift, "DRIFTER"), "a kill in the air without a glide is no DRIFTER");
+
         }
 
         private static void Combinations()
